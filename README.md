@@ -4,7 +4,7 @@ Composant JavaScript réutilisable, personnalisable et distribué sur **npm** af
 
 Réalisé pour le défi **Litha Coffee Loading – Faites couler le café, pas les performances !** (20ᵉ édition de la Nuit de l'Info 2026 — *Musée des Réussites de l'Humanité 2006–2046*).
 
-- **Démo interactive en ligne** : https://leafy-heliotrope-7b1ac8.netlify.app
+- **Démo interactive en ligne** : https://litha-coffee-loader-3d.netlify.app
 - **Paquet npm** : https://www.npmjs.com/package/litha-coffee-loader-3d
 
 ## Points forts
