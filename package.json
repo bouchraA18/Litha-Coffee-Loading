@@ -1,0 +1,39 @@
+{
+  "name": "litha-espresso-3d-loader",
+  "version": "1.1.0",
+  "description": "Loader modal personnalisable en forme de machine a cafe Litha Espresso — Nuit de l'Info 2026",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "loader",
+    "modal",
+    "coffee",
+    "espresso",
+    "litha-espresso",
+    "web-component",
+    "nuit-de-linfo",
+    "nuit-de-linfo-2026"
+  ],
+  "author": "bouchra",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

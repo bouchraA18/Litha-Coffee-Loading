@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Litha Coffee Loader — Litha Espresso Chartres</title>
+    <style>
+      :root {
+        --bg: #f9f3eb;
+        --surface: rgba(20, 11, 7, 0.98);
+        --border: rgba(248, 203, 126, 0.24);
+        --text: #fbf4ec;
+        --muted: #c4ab96;
+        --accent: #e39649;
+        --accent-dark: #c9752a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background:
+          radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.9), transparent 48%),
+          radial-gradient(circle at 82% 78%, rgba(201, 146, 98, 0.26), transparent 48%),
+          linear-gradient(145deg, #fffdf9 0%, #f5e8d9 52%, #e8d2bc 100%);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        line-height: 1.55;
+      }
+
+      .stage {
+        position: relative;
+        width: min(100%, 660px);
+        background:
+          radial-gradient(ellipse at 64% 40%, rgba(227, 150, 73, 0.16), transparent 56%),
+          radial-gradient(ellipse at 12% 88%, rgba(217, 123, 52, 0.11), transparent 48%),
+          linear-gradient(145deg, rgba(38, 23, 14, 0.97) 0%, rgba(20, 11, 7, 0.98) 55%, rgba(13, 7, 4, 0.99) 100%);
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        padding: 36px 30px;
+        text-align: center;
+        box-shadow:
+          0 38px 96px rgba(58, 32, 16, 0.45),
+          0 0 0 1px rgba(248, 203, 126, 0.24),
+          0 1px 0 rgba(255, 240, 214, 0.16) inset;
+        overflow: hidden;
+      }
+
+      .stage::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 12%;
+        right: 12%;
+        height: 1.5px;
+        background: linear-gradient(90deg, transparent, rgba(248, 203, 126, 0.85), transparent);
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(227, 150, 73, 0.12);
+        border: 1px solid rgba(248, 203, 126, 0.28);
+        color: #f8cb7e;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        background: linear-gradient(180deg, #fffdf9 0%, #f4cfa0 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .subtitle {
+        margin: 0 auto 26px;
+        max-width: 50ch;
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+
+      .controls-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      .chip {
+        padding: 8px 15px;
+        border-radius: 999px;
+        border: 1px solid rgba(248, 203, 126, 0.22);
+        background: rgba(255, 244, 228, 0.06);
+        color: var(--text);
+        font-size: 0.85rem;
+        font-weight: 650;
+        cursor: pointer;
+        transition: all 150ms ease;
+      }
+
+      .chip:hover {
+        background: rgba(248, 203, 126, 0.14);
+        border-color: rgba(248, 203, 126, 0.42);
+      }
+
+      .chip[aria-pressed="true"] {
+        background: linear-gradient(135deg, #e39649 0%, #b86224 100%);
+        border-color: #f8cb7e;
+        color: #1a0d05;
+        box-shadow: 0 6px 18px rgba(227, 150, 73, 0.34);
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        padding: 14px 24px;
+        border: 1px solid rgba(248, 203, 126, 0.55);
+        border-radius: 999px;
+        background: linear-gradient(135deg, #e39649 0%, #b86224 100%);
+        color: #1a0d05;
+        font-size: 0.96rem;
+        font-weight: 740;
+        cursor: pointer;
+        box-shadow: 0 12px 28px rgba(227, 150, 73, 0.32);
+        transition: transform 140ms ease, filter 140ms ease;
+      }
+
+      .btn-primary:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+
+      .btn-ghost {
+        padding: 14px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(248, 203, 126, 0.26);
+        background: rgba(255, 244, 228, 0.06);
+        color: var(--text);
+        font-size: 0.92rem;
+        font-weight: 640;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease;
+      }
+
+      .btn-ghost:hover {
+        background: rgba(248, 203, 126, 0.14);
+        border-color: rgba(248, 203, 126, 0.45);
+      }
+
+      .snippet-drawer {
+        margin-top: 22px;
+        text-align: left;
+        background: #0d0805;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .snippet-drawer[hidden] {
+        display: none;
+      }
+
+      .snippet-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .copy-btn {
+        padding: 5px 11px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        font-size: 0.78rem;
+        font-weight: 650;
+        cursor: pointer;
+      }
+
+      pre {
+        margin: 0;
+        overflow-x: auto;
+        font-size: 0.81rem;
+        color: #f6eadf;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="eyebrow">Nuit de l'Info 2026 · Litha Espresso Chartres</div>
+      <h1>Musée des Réussites de l'Humanité (2006–2046)</h1>
+      <p class="subtitle">
+        Votre pause-café est prête. Relancez l’extraction avec le thème ou la boisson de votre choix, ou intégrez le composant npm dans votre application.
+      </p>
+
+      <div class="controls-bar" id="variant-group" role="group" aria-label="Mode d'affichage">
+        <button type="button" class="chip" data-variant="modal" aria-pressed="true">Fenêtre modale (popup)</button>
+        <button type="button" class="chip" data-variant="fullscreen" aria-pressed="false">Plein écran</button>
+      </div>
+
+      <div class="controls-bar" id="theme-group" role="group" aria-label="Thème">
+        <button type="button" class="chip" data-theme="classic" aria-pressed="true">Torréfaction</button>
+        <button type="button" class="chip" data-theme="dark" aria-pressed="false">Espresso Noir</button>
+        <button type="button" class="chip" data-theme="eco" aria-pressed="false">Crème Clair</button>
+      </div>
+
+      <div class="controls-bar" id="drink-group" role="group" aria-label="Boisson">
+        <button type="button" class="chip" data-drink="espresso" aria-pressed="true">Espresso</button>
+        <button type="button" class="chip" data-drink="lungo" aria-pressed="false">Café allongé</button>
+        <button type="button" class="chip" data-drink="cappuccino" aria-pressed="false">Cappuccino</button>
+      </div>
+
+      <div class="controls-bar" id="bonus-group" role="group" aria-label="Options bonus">
+        <button type="button" class="chip" id="humor-toggle" aria-pressed="false">Messages humoristiques</button>
+        <button type="button" class="chip" id="sound-toggle" aria-pressed="false">Ambiance sonore : Off</button>
+        <button type="button" class="chip" id="indet-btn">Mode durée indéterminée</button>
+      </div>
+
+      <div class="cta-row">
+        <button type="button" id="brew-btn" class="btn-primary">Servir un nouveau café</button>
+        <button type="button" id="wrap-btn" class="btn-ghost">Simuler chargement API</button>
+        <button type="button" id="code-toggle-btn" class="btn-ghost">Code npm</button>
+      </div>
+
+      <section class="snippet-drawer" id="snippet-drawer" hidden>
+        <div class="snippet-top">
+          <span>npm install litha-espresso-3d-loader</span>
+          <button type="button" class="copy-btn" id="copy-btn">Copier</button>
+        </div>
+        <pre><code id="snippet-code"></code></pre>
+      </section>
+    </main>
+
+    <script type="module">
+      import { createCoffeeLoader } from '../src/index.js';
+
+      let selectedVariant = 'modal';
+      let selectedTheme = 'classic';
+      let selectedDrink = 'espresso';
+      let enableHumor = false;
+      let enableSound = false;
+      let activeTimer = null;
+
+      const variantChips = document.querySelectorAll('#variant-group .chip');
+      const themeChips = document.querySelectorAll('#theme-group .chip');
+      const drinkChips = document.querySelectorAll('#drink-group .chip');
+      const humorToggle = document.getElementById('humor-toggle');
+      const soundToggle = document.getElementById('sound-toggle');
+      const drawer = document.getElementById('snippet-drawer');
+      const snippetCode = document.getElementById('snippet-code');
+
+      const loader = createCoffeeLoader({
+        variant: 'modal',
+        title: 'Musée des Réussites 2006–2046',
+        subtitle: 'Torréfaction artisanale & transport par voilier-cargo',
+        messages: [
+          'Préchauffage de la machine Litha Espresso...',
+          'Montée en pression à 9 bars...',
+          'Extraction de la crema dorée...'
+        ],
+        readyText: 'Votre café est prêt à être dégusté !',
+        buttonText: 'Déguster & entrer dans le musée'
+      });
+
+      function currentOptions() {
+        return {
+          variant: selectedVariant,
+          theme: selectedTheme,
+          drink: selectedDrink,
+          humor: enableHumor,
+          sound: enableSound,
+          indeterminate: false,
+          closeOnBackdrop: selectedVariant === 'modal'
+        };
+      }
+
+      function updateSnippet() {
+        snippetCode.textContent = `import { createCoffeeLoader } from 'litha-espresso-3d-loader';
+
+const loader = createCoffeeLoader({
+  variant: '${selectedVariant}',
+  theme: '${selectedTheme}',
+  drink: '${selectedDrink}',
+  humor: ${enableHumor},
+  sound: ${enableSound},
+  title: 'Musée des Réussites 2006–2046',
+  readyText: 'Votre café est prêt à être dégusté !'
+});
+
+await loader.wrap(() => fetch('/api/exhibits'));`;
+      }
+
+      function launchBrew() {
+        clearInterval(activeTimer);
+        let pct = 0;
+        loader.open(currentOptions());
+
+        setTimeout(() => {
+          if (pct === 0) {
+            pct = 4;
+            loader.setProgress(pct);
+          }
+        }, 280);
+
+        activeTimer = setInterval(() => {
+          pct += 6;
+          loader.setProgress(pct);
+          if (pct >= 100) {
+            clearInterval(activeTimer);
+          }
+        }, 190);
+      }
+
+      variantChips.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedVariant = btn.dataset.variant;
+          variantChips.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          updateSnippet();
+          launchBrew();
+        });
+      });
+
+      themeChips.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTheme = btn.dataset.theme;
+          themeChips.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          updateSnippet();
+          launchBrew();
+        });
+      });
+
+      drinkChips.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedDrink = btn.dataset.drink;
+          drinkChips.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          updateSnippet();
+          launchBrew();
+        });
+      });
+
+      document.getElementById('brew-btn').addEventListener('click', launchBrew);
+
+      humorToggle.addEventListener('click', () => {
+        enableHumor = !enableHumor;
+        humorToggle.setAttribute('aria-pressed', String(enableHumor));
+        updateSnippet();
+      });
+
+      soundToggle.addEventListener('click', () => {
+        enableSound = !enableSound;
+        soundToggle.setAttribute('aria-pressed', String(enableSound));
+        soundToggle.textContent = enableSound ? 'Ambiance sonore : On' : 'Ambiance sonore : Off';
+        updateSnippet();
+      });
+
+      document.getElementById('indet-btn').addEventListener('click', () => {
+        clearInterval(activeTimer);
+        loader.open({ ...currentOptions(), indeterminate: true });
+        setTimeout(() => loader.complete(), 3000);
+      });
+
+      document.getElementById('wrap-btn').addEventListener('click', async () => {
+        clearInterval(activeTimer);
+        await loader.wrap(
+          () => new Promise((resolve) => setTimeout(resolve, 2600)),
+          currentOptions()
+        );
+      });
+
+      document.getElementById('code-toggle-btn').addEventListener('click', () => {
+        drawer.hidden = !drawer.hidden;
+      });
+
+      document.getElementById('copy-btn').addEventListener('click', async () => {
+        await navigator.clipboard.writeText(snippetCode.textContent);
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Copié !';
+        setTimeout(() => {
+          btn.textContent = 'Copier';
+        }, 1200);
+      });
+
+      updateSnippet();
+      launchBrew();
+    </script>
+  </body>
+</html>
