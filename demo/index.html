@@ -273,8 +273,8 @@
       </p>
 
       <div class="controls-bar" id="variant-group" role="group" aria-label="Mode d'affichage">
-        <button type="button" class="chip" data-variant="modal" aria-pressed="true">Fenêtre modale (popup)</button>
-        <button type="button" class="chip" data-variant="fullscreen" aria-pressed="false">Plein écran</button>
+        <button type="button" class="chip" data-variant="modal" aria-pressed="false">Fenêtre modale (popup)</button>
+        <button type="button" class="chip" data-variant="fullscreen" aria-pressed="true">Plein écran</button>
       </div>
 
       <div class="controls-bar" id="theme-group" role="group" aria-label="Thème">
@@ -314,7 +314,7 @@
     <script type="module">
       import { createCoffeeLoader } from '../src/index.js';
 
-      let selectedVariant = 'modal';
+      let selectedVariant = 'fullscreen';
       let selectedTheme = 'litha';
       let selectedDrink = 'espresso';
       let enableHumor = false;
@@ -330,7 +330,7 @@
       const snippetCode = document.getElementById('snippet-code');
 
       const loader = createCoffeeLoader({
-        variant: 'modal',
+        variant: 'fullscreen',
         theme: 'litha',
         title: 'Musée des Réussites 2006–2046',
         subtitle: 'Torréfaction artisanale & transport par voilier-cargo',
