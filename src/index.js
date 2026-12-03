@@ -5,6 +5,7 @@ import { CoffeeScene3D } from './renderer3d.js';
 import { CoffeeSoundEngine } from './sound.js';
 
 export { THEMES, DRINKS, HUMOR_MESSAGES, DEFAULT_OPTIONS, clampProgress };
+export { CoffeeScene3D } from './renderer3d.js';
 
 const BaseHTMLElement = typeof HTMLElement !== 'undefined' ? HTMLElement : class {};
 
@@ -25,6 +26,33 @@ const ATTR_MAP = {
   indeterminate: { key: 'indeterminate', type: 'boolean' },
   sound: { key: 'sound', type: 'boolean' }
 };
+
+const UI_TOKEN_VARS = [
+  ['brand', '--lcl-brand'],
+  ['accentRgb', '--lcl-accent-rgb'],
+  ['highlightRgb', '--lcl-highlight-rgb'],
+  ['tintRgb', '--lcl-tint-rgb'],
+  ['chipText', '--lcl-chip-text'],
+  ['font', '--lcl-font'],
+  ['backdropBg', '--lcl-backdrop-bg'],
+  ['dialogBg', '--lcl-dialog-bg'],
+  ['stageBg', '--lcl-stage-bg'],
+  ['stageRadius', '--lcl-stage-radius'],
+  ['sceneMask', '--lcl-scene-mask'],
+  ['shadowRgb', '--lcl-shadow-rgb'],
+  ['titleGrad', '--lcl-title-grad'],
+  ['barGrad', '--lcl-bar-grad'],
+  ['statusGrad', '--lcl-status-grad'],
+  ['ctaBg', '--lcl-cta-bg'],
+  ['ctaText', '--lcl-cta-text'],
+  ['ctaIconBg', '--lcl-cta-icon-bg'],
+  ['ctaIconText', '--lcl-cta-icon-text'],
+  ['bot1', '--lcl-bot-1'],
+  ['bot2', '--lcl-bot-2'],
+  ['bot3', '--lcl-bot-3'],
+  ['glow1', '--lcl-glow-1'],
+  ['glow2', '--lcl-glow-2']
+];
 
 const LIQUID_EMPTY_Y = 94;
 const LIQUID_TRAVEL_Y = 88;
@@ -178,11 +206,11 @@ export class LithaCoffeeLoaderElement extends BaseHTMLElement {
     if (scene.supported) {
       this._scene3d = scene;
       this._canvasEl.hidden = false;
-      if (this._fallbackSvg) this._fallbackSvg.hidden = true;
+      if (this._fallbackSvg) this._fallbackSvg.setAttribute('hidden', '');
     } else {
       this._canvasEl.hidden = true;
       if (this._hotspotsLayer) this._hotspotsLayer.hidden = true;
-      if (this._fallbackSvg) this._fallbackSvg.hidden = false;
+      if (this._fallbackSvg) this._fallbackSvg.removeAttribute('hidden'); // SVG elements have no .hidden property
     }
   }
 
@@ -246,7 +274,7 @@ export class LithaCoffeeLoaderElement extends BaseHTMLElement {
   }
 
   _getActivePalette() {
-    const base = THEMES[this._options.theme] || THEMES.classic;
+    const base = THEMES[this._options.theme] || THEMES.litha;
     if (this._options.colors && typeof this._options.colors === 'object') {
       return { ...base, ...this._options.colors };
     }
@@ -287,6 +315,11 @@ export class LithaCoffeeLoaderElement extends BaseHTMLElement {
     this.style.setProperty('--lcl-glass-border', palette.glassBorder);
     this.style.setProperty('--lcl-led-heat', palette.ledHeat);
     this.style.setProperty('--lcl-led-ready', palette.ledReady);
+    // Optional UI tokens: a theme (or `colors`) may restyle the whole dialog, not just the scene
+    for (const [key, cssVar] of UI_TOKEN_VARS) {
+      if (palette[key]) this.style.setProperty(cssVar, palette[key]);
+      else this.style.removeProperty(cssVar);
+    }
   }
 
   _getPhase() {
@@ -377,6 +410,7 @@ export class LithaCoffeeLoaderElement extends BaseHTMLElement {
         phase,
         maxFillRatio: drink.maxFillRatio,
         hasMilkFoam: drink.milkFoamHeight > 0,
+        drinkLabel: drink.label,
         palette
       });
     }

@@ -4,15 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Litha Coffee Loader — Litha Espresso Chartres</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
+      /* Litha Espresso palette — same colours as the loader popup (theme `litha`) */
       :root {
-        --bg: #f9f3eb;
-        --surface: rgba(20, 11, 7, 0.98);
-        --border: rgba(248, 203, 126, 0.24);
-        --text: #fbf4ec;
-        --muted: #c4ab96;
-        --accent: #e39649;
-        --accent-dark: #c9752a;
+        --green: #006638;
+        --green-hover: #00804a;
+        --green-deep: #0b4a2a;
+        --green-bright: #3ccf86;
+        --ink: #12261b;
+        --muted: #56695e;
+        --line: rgba(0, 102, 56, 0.16);
+        --tint: rgba(0, 102, 56, 0.07);
+        --cream: #f6f3ed;
       }
 
       * {
@@ -22,12 +28,12 @@
       body {
         margin: 0;
         min-height: 100vh;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         background:
-          radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.9), transparent 48%),
-          radial-gradient(circle at 82% 78%, rgba(201, 146, 98, 0.26), transparent 48%),
-          linear-gradient(145deg, #fffdf9 0%, #f5e8d9 52%, #e8d2bc 100%);
-        color: var(--text);
+          radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.95), transparent 46%),
+          radial-gradient(circle at 84% 82%, rgba(0, 102, 56, 0.1), transparent 48%),
+          linear-gradient(150deg, #ffffff 0%, var(--cream) 55%, #e8eee9 100%);
+        color: var(--ink);
         display: grid;
         place-items: center;
         padding: 24px 16px;
@@ -38,18 +44,36 @@
         position: relative;
         width: min(100%, 660px);
         background:
-          radial-gradient(ellipse at 64% 40%, rgba(227, 150, 73, 0.16), transparent 56%),
-          radial-gradient(ellipse at 12% 88%, rgba(217, 123, 52, 0.11), transparent 48%),
-          linear-gradient(145deg, rgba(38, 23, 14, 0.97) 0%, rgba(20, 11, 7, 0.98) 55%, rgba(13, 7, 4, 0.99) 100%);
-        border: 1px solid var(--border);
+          radial-gradient(ellipse at 85% 0%, rgba(0, 102, 56, 0.07), transparent 55%),
+          linear-gradient(160deg, #ffffff 0%, var(--cream) 100%);
+        border: 1px solid var(--line);
         border-radius: 30px;
         padding: 36px 30px;
         text-align: center;
         box-shadow:
-          0 38px 96px rgba(58, 32, 16, 0.45),
-          0 0 0 1px rgba(248, 203, 126, 0.24),
-          0 1px 0 rgba(255, 240, 214, 0.16) inset;
+          0 38px 96px rgba(6, 40, 22, 0.16),
+          0 1px 0 rgba(255, 255, 255, 0.9) inset;
         overflow: hidden;
+      }
+
+      /* The features card stays hidden until the first coffee is tasted */
+      .stage[hidden] {
+        display: none;
+      }
+
+      .stage.is-revealed {
+        animation: stage-in 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes stage-in {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
       }
 
       .stage::before {
@@ -58,8 +82,8 @@
         top: 0;
         left: 12%;
         right: 12%;
-        height: 1.5px;
-        background: linear-gradient(90deg, transparent, rgba(248, 203, 126, 0.85), transparent);
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--green), transparent);
         pointer-events: none;
       }
 
@@ -69,22 +93,31 @@
         gap: 8px;
         padding: 5px 14px;
         border-radius: 999px;
-        background: rgba(227, 150, 73, 0.12);
-        border: 1px solid rgba(248, 203, 126, 0.28);
-        color: #f8cb7e;
-        font-size: 0.78rem;
-        font-weight: 700;
+        background: var(--tint);
+        border: 1px solid var(--line);
+        color: var(--green);
+        font-size: 0.76rem;
+        font-weight: 600;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         margin-bottom: 16px;
       }
 
+      .eyebrow::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+
       h1 {
         margin: 0 0 12px;
         font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+        font-weight: 800;
         letter-spacing: -0.02em;
         line-height: 1.15;
-        background: linear-gradient(180deg, #fffdf9 0%, #f4cfa0 100%);
+        background: linear-gradient(180deg, var(--green) 0%, var(--green-deep) 100%);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -94,7 +127,7 @@
         margin: 0 auto 26px;
         max-width: 50ch;
         color: var(--muted);
-        font-size: 0.98rem;
+        font-size: 0.96rem;
       }
 
       .controls-bar {
@@ -108,25 +141,26 @@
       .chip {
         padding: 8px 15px;
         border-radius: 999px;
-        border: 1px solid rgba(248, 203, 126, 0.22);
-        background: rgba(255, 244, 228, 0.06);
-        color: var(--text);
-        font-size: 0.85rem;
-        font-weight: 650;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.84rem;
+        font-weight: 500;
         cursor: pointer;
         transition: all 150ms ease;
       }
 
       .chip:hover {
-        background: rgba(248, 203, 126, 0.14);
-        border-color: rgba(248, 203, 126, 0.42);
+        background: var(--tint);
+        border-color: rgba(0, 102, 56, 0.4);
       }
 
       .chip[aria-pressed="true"] {
-        background: linear-gradient(135deg, #e39649 0%, #b86224 100%);
-        border-color: #f8cb7e;
-        color: #1a0d05;
-        box-shadow: 0 6px 18px rgba(227, 150, 73, 0.34);
+        background: linear-gradient(135deg, var(--green-hover) 0%, #005a32 100%);
+        border-color: var(--green);
+        color: #ffffff;
+        box-shadow: 0 6px 18px rgba(0, 102, 56, 0.28);
       }
 
       .cta-row {
@@ -138,14 +172,15 @@
 
       .btn-primary {
         padding: 14px 24px;
-        border: 1px solid rgba(248, 203, 126, 0.55);
+        border: 0;
         border-radius: 999px;
-        background: linear-gradient(135deg, #e39649 0%, #b86224 100%);
-        color: #1a0d05;
-        font-size: 0.96rem;
-        font-weight: 740;
+        background: linear-gradient(135deg, var(--green-hover) 0%, #005a32 100%);
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 600;
         cursor: pointer;
-        box-shadow: 0 12px 28px rgba(227, 150, 73, 0.32);
+        box-shadow: 0 12px 28px rgba(0, 102, 56, 0.3);
         transition: transform 140ms ease, filter 140ms ease;
       }
 
@@ -157,25 +192,33 @@
       .btn-ghost {
         padding: 14px 18px;
         border-radius: 999px;
-        border: 1px solid rgba(248, 203, 126, 0.26);
-        background: rgba(255, 244, 228, 0.06);
-        color: var(--text);
-        font-size: 0.92rem;
-        font-weight: 640;
+        border: 1.5px solid var(--green);
+        background: #ffffff;
+        color: var(--green);
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
         cursor: pointer;
         transition: background-color 140ms ease, border-color 140ms ease;
       }
 
       .btn-ghost:hover {
-        background: rgba(248, 203, 126, 0.14);
-        border-color: rgba(248, 203, 126, 0.45);
+        background: var(--tint);
+      }
+
+      .chip:focus-visible,
+      .btn-primary:focus-visible,
+      .btn-ghost:focus-visible,
+      .copy-btn:focus-visible {
+        outline: 3px solid var(--green-bright);
+        outline-offset: 2px;
       }
 
       .snippet-drawer {
         margin-top: 22px;
         text-align: left;
-        background: #0d0805;
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #0e1f16;
+        border: 1px solid rgba(0, 102, 56, 0.4);
         border-radius: 16px;
         padding: 16px;
       }
@@ -190,17 +233,18 @@
         justify-content: space-between;
         margin-bottom: 10px;
         font-size: 0.82rem;
-        color: var(--muted);
+        color: #9cc8b0;
       }
 
       .copy-btn {
-        padding: 5px 11px;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        background: rgba(255, 255, 255, 0.08);
-        color: var(--text);
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 0;
+        background: var(--green-bright);
+        color: #0b2a19;
+        font-family: inherit;
         font-size: 0.78rem;
-        font-weight: 650;
+        font-weight: 600;
         cursor: pointer;
       }
 
@@ -208,12 +252,20 @@
         margin: 0;
         overflow-x: auto;
         font-size: 0.81rem;
-        color: #f6eadf;
+        color: #e8f2ec;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .chip,
+        .btn-primary,
+        .btn-ghost {
+          transition: none;
+        }
       }
     </style>
   </head>
   <body>
-    <main class="stage">
+    <main class="stage" id="features" hidden>
       <div class="eyebrow">Nuit de l'Info 2026 · Litha Espresso Chartres</div>
       <h1>Musée des Réussites de l'Humanité (2006–2046)</h1>
       <p class="subtitle">
@@ -226,7 +278,8 @@
       </div>
 
       <div class="controls-bar" id="theme-group" role="group" aria-label="Thème">
-        <button type="button" class="chip" data-theme="classic" aria-pressed="true">Torréfaction</button>
+        <button type="button" class="chip" data-theme="litha" aria-pressed="true">Litha</button>
+        <button type="button" class="chip" data-theme="classic" aria-pressed="false">Torréfaction</button>
         <button type="button" class="chip" data-theme="dark" aria-pressed="false">Espresso Noir</button>
         <button type="button" class="chip" data-theme="eco" aria-pressed="false">Crème Clair</button>
       </div>
@@ -251,7 +304,7 @@
 
       <section class="snippet-drawer" id="snippet-drawer" hidden>
         <div class="snippet-top">
-          <span>npm install litha-espresso-3d-loader</span>
+          <span>npm install litha-coffee-loader-3d</span>
           <button type="button" class="copy-btn" id="copy-btn">Copier</button>
         </div>
         <pre><code id="snippet-code"></code></pre>
@@ -262,7 +315,7 @@
       import { createCoffeeLoader } from '../src/index.js';
 
       let selectedVariant = 'modal';
-      let selectedTheme = 'classic';
+      let selectedTheme = 'litha';
       let selectedDrink = 'espresso';
       let enableHumor = false;
       let enableSound = false;
@@ -278,6 +331,7 @@
 
       const loader = createCoffeeLoader({
         variant: 'modal',
+        theme: 'litha',
         title: 'Musée des Réussites 2006–2046',
         subtitle: 'Torréfaction artisanale & transport par voilier-cargo',
         messages: [
@@ -286,8 +340,18 @@
           'Extraction de la crema dorée...'
         ],
         readyText: 'Votre café est prêt à être dégusté !',
-        buttonText: 'Déguster & entrer dans le musée'
+        buttonText: 'Déguster & entrer dans le musée',
+        // First launch: only the coffee popup is shown. Closing it reveals the features card.
+        onClose: revealFeatures
       });
+
+      function revealFeatures() {
+        const features = document.getElementById('features');
+        if (!features.hidden) return;
+        features.hidden = false;
+        features.classList.add('is-revealed');
+        features.querySelector('.chip')?.focus({ preventScroll: true });
+      }
 
       function currentOptions() {
         return {
@@ -302,7 +366,7 @@
       }
 
       function updateSnippet() {
-        snippetCode.textContent = `import { createCoffeeLoader } from 'litha-espresso-3d-loader';
+        snippetCode.textContent = `import { createCoffeeLoader } from 'litha-coffee-loader-3d';
 
 const loader = createCoffeeLoader({
   variant: '${selectedVariant}',

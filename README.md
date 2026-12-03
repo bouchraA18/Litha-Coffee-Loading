@@ -5,7 +5,7 @@ Composant JavaScript réutilisable, personnalisable et distribué sur **npm** af
 Réalisé pour le défi **Litha Coffee Loading – Faites couler le café, pas les performances !** (20ᵉ édition de la Nuit de l'Info 2026 — *Musée des Réussites de l'Humanité 2006–2046*).
 
 - **Démo interactive en ligne** : https://leafy-heliotrope-7b1ac8.netlify.app
-- **Paquet npm** : https://www.npmjs.com/package/litha-espresso-3d-loader
+- **Paquet npm** : https://www.npmjs.com/package/litha-coffee-loader-3d
 
 ## Points forts
 
@@ -14,10 +14,20 @@ Réalisé pour le défi **Litha Coffee Loading – Faites couler le café, pas l
 - **Machine Litha Espresso 3D interactive** : rotation 360° à la souris et au tactile, finition micro-anodisée biseautée, écran OLED temps réel (`%`, `9.0 BAR · 93°C`, `PRÊT`), manomètre analogique 3D, rambarde chauffe-tasses, verre tulipe double paroi rempli progressivement de café et de *crema* dorée, vapeur 3D et androïde 2046 annonçant le café prêt.
 - **Performance & accessibilité** : la boucle WebGL s’arrête automatiquement à la fermeture, respect de `prefers-reduced-motion`, `role="dialog"`, `aria-modal="true"`, `role="progressbar"`, `aria-live="polite"`, piège de focus (`Tab`), fermeture `Escape` et restauration du focus.
 
+## Design inspiré de Litha Espresso
+
+Le thème par défaut `litha` reprend l'identité de [litha-espresso.fr](https://www.litha-espresso.fr/nos-agences/machine-a-cafe-professionnelle-chartres/) :
+
+- **Couleurs** : vert Litha `#006638`, blanc, mur vert sauge, bois de noyer ; typographies **Poppins** et **Open Sans**.
+- **Machine 3D** : machine professionnelle grain-tasse type Jura GIGA X8, comme celles installées par Litha en entreprise : carrosserie noir laqué, double trémie à grains fumée, écran couleur affichant l'extraction, bec verseur chromé réglable avec badge Litha, grille égouttoir inox.
+- **Verre** : verre double paroi Litha posé sous le bec, logo « Litha · ESPRESSO · MADE WITH RESPECT » imprimé en blanc.
+- **Café réaliste** : volume épousant le verre, crema tigrée, coulée « queue de souris » qui blondit en fin d'extraction, gouttes finales, vapeur, art latte pour le cappuccino.
+- **Interface** : popup blanche, boutons verts arrondis, assistant BARISTA-IA aux couleurs Litha. Tous les jetons de style (`dialogBg`, `ctaBg`, `stageBg`, `font`…) sont personnalisables via `colors`.
+
 ## Installation
 
 ```bash
-npm install litha-espresso-3d-loader
+npm install litha-coffee-loader-3d
 ```
 
 ## Utilisation rapide
@@ -25,11 +35,11 @@ npm install litha-espresso-3d-loader
 ### 1. Fenêtre modale popup (défaut) ou plein écran (JS / Vite / React / Vue)
 
 ```js
-import { createCoffeeLoader } from 'litha-espresso-3d-loader';
+import { createCoffeeLoader } from 'litha-coffee-loader-3d';
 
 const loader = createCoffeeLoader({
   variant: 'modal', // 'modal' (popup) ou 'fullscreen'
-  theme: 'classic', // 'classic' | 'dark' | 'eco'
+  theme: 'litha', // 'litha' (charte officielle) | 'classic' | 'dark' | 'eco'
   drink: 'espresso', // 'espresso' | 'lungo' | 'cappuccino'
   messages: [
     'Préchauffage de la chaudière à 93 °C...',
@@ -60,13 +70,13 @@ const data = await loader.wrap(
 <litha-coffee-loader
   id="coffee"
   variant="modal"
-  theme="classic"
+  theme="litha"
   drink="cappuccino"
   auto-close="true"
 ></litha-coffee-loader>
 
 <script type="module">
-  import 'litha-espresso-3d-loader';
+  import 'litha-coffee-loader-3d';
   const el = document.getElementById('coffee');
   el.open();
   el.setProgress(100);
@@ -79,7 +89,7 @@ const data = await loader.wrap(
 
 ```jsx
 import { useEffect, useRef } from 'react';
-import { createCoffeeLoader } from 'litha-espresso-3d-loader';
+import { createCoffeeLoader } from 'litha-coffee-loader-3d';
 
 export function useCoffeeLoader(options) {
   const ref = useRef(null);
@@ -96,7 +106,7 @@ export function useCoffeeLoader(options) {
 ```vue
 <script setup>
 import { onMounted, onUnmounted } from 'vue';
-import { createCoffeeLoader } from 'litha-espresso-3d-loader';
+import { createCoffeeLoader } from 'litha-coffee-loader-3d';
 
 let loader;
 onMounted(() => {
@@ -110,11 +120,11 @@ onUnmounted(() => loader?.destroy());
 
 ```ts
 import { Component, OnDestroy } from '@angular/core';
-import { createCoffeeLoader, CoffeeLoaderInstance } from 'litha-espresso-3d-loader';
+import { createCoffeeLoader, CoffeeLoaderInstance } from 'litha-coffee-loader-3d';
 
 @Component({ selector: 'app-root', template: '<button (click)="load()">Charger</button>' })
 export class AppComponent implements OnDestroy {
-  private loader: CoffeeLoaderInstance = createCoffeeLoader({ theme: 'classic' });
+  private loader: CoffeeLoaderInstance = createCoffeeLoader({ theme: 'litha' });
 
   async load() {
     await this.loader.wrap(() => fetch('/api/data'));
@@ -131,7 +141,7 @@ export class AppComponent implements OnDestroy {
 | Option | Type | Défaut | Description |
 | --- | --- | --- | --- |
 | `variant` | `'modal' \| 'fullscreen'` | `'modal'` | Affiche en fenêtre modale (popup) ou plein écran |
-| `theme` | `'classic' \| 'dark' \| 'eco'` | `'classic'` | Palette café torréfié, espresso noir ou crème clair |
+| `theme` | `'litha' \| 'classic' \| 'dark' \| 'eco'` | `'litha'` | Charte Litha Espresso (vert #006638, mur sauge, Poppins), café torréfié, espresso noir ou crème clair |
 | `drink` | `'espresso' \| 'lungo' \| 'cappuccino'` | `'espresso'` | Hauteur de remplissage, *crema* et mousse de lait |
 | `title` | `string` | `'Litha Espresso'` | Titre affiché dans le loader |
 | `subtitle` | `string` | `'Torréfaction artisanale · Faites pivoter la machine en 3D'` | Sous-titre optionnel |

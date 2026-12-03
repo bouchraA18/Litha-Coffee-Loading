@@ -1,8 +1,62 @@
 /**
  * Built-in visual themes for Litha Coffee Loader.
- * Default theme uses a rich specialty-coffee palette (dark roast, copper, golden crema).
+ * Default theme `litha` follows the Litha Espresso brand identity (litha-espresso.fr):
+ * Litha green #006638, white, sage-green walls, walnut, Poppins typography, and the
+ * piano-black professional bean-to-cup machines Litha installs in offices.
  */
 export const THEMES = {
+  litha: {
+    bg: '#f4f1ea',
+    bgGlow: 'rgba(0, 102, 56, 0.12)',
+    surface: '#ffffff',
+    text: '#12261b',
+    muted: '#56695e',
+    accent: '#006638',
+    accentHover: '#00804a',
+    accentContrast: '#ffffff',
+    warmAccent: '#2f8a5b',
+    machine: '#111312',
+    machineDark: '#050606',
+    chrome: '#e9e6e1',
+    chromeLight: '#fafafa',
+    coffeeTop: '#6e2b0c',
+    coffeeBottom: '#260b03',
+    crema: '#e49638',
+    cremaLight: '#f6c77a',
+    milkFoam: '#fbf4ea',
+    glassBorder: 'rgba(18, 38, 27, 0.4)',
+    ledHeat: '#f59e0b',
+    ledReady: '#3ccf86',
+    lightMode: true,
+    // Brand / UI tokens
+    brand: '#006638',
+    screenAccent: '#3ccf86',
+    rimLight: '#9cc8b0',
+    accentRgb: '0, 102, 56',
+    highlightRgb: '0, 102, 56',
+    tintRgb: '0, 70, 40',
+    chipText: '#006638',
+    font: "'Poppins', 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    backdropBg: 'rgba(12, 32, 22, 0.55)',
+    dialogBg:
+      'radial-gradient(ellipse at 85% 0%, rgba(0, 102, 56, 0.07), transparent 55%), linear-gradient(160deg, #ffffff 0%, #f6f3ed 100%)',
+    stageBg: 'transparent',
+    stageRadius: '0px',
+    sceneMask: 'none',
+    shadowRgb: '6, 40, 22',
+    titleGrad: 'linear-gradient(180deg, #006638 0%, #0b4a2a 100%)',
+    barGrad: 'linear-gradient(90deg, #0b4a2a 0%, #006638 60%, #3ccf86 100%)',
+    statusGrad: 'linear-gradient(90deg, #0b4a2a 0%, #006638 100%)',
+    ctaBg: 'linear-gradient(135deg, #00804a 0%, #005a32 100%)',
+    ctaText: '#ffffff',
+    ctaIconBg: '#ffffff',
+    ctaIconText: '#006638',
+    bot1: '#1f7a4d',
+    bot2: '#0f5232',
+    bot3: '#0a3320',
+    glow1: '#bff0d3',
+    glow2: '#3ccf86'
+  },
   classic: {
     bg: '#120a06',
     bgGlow: 'rgba(224, 147, 72, 0.22)',
@@ -116,7 +170,7 @@ export const HUMOR_MESSAGES = [
  * Default configuration options for Litha Coffee Loader.
  */
 export const DEFAULT_OPTIONS = {
-  theme: 'classic',
+  theme: 'litha',
   variant: 'modal',
   drink: 'espresso',
   title: 'Litha Espresso',

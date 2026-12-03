@@ -87,15 +87,38 @@ export function createTemplateHtml() {
                   <clipPath id="lcl-cup-clip">
                     <path d="M 176 171 L 254 171 L 248 257 Q 247 263 241 263 L 189 263 Q 183 263 182 257 Z" />
                   </clipPath>
+                  <!-- Espresso body: ruby translucent edges around a deep dark core -->
+                  <linearGradient id="lcl-coffee-body" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" style="stop-color: var(--lcl-coffee-top)" />
+                    <stop offset="22%" style="stop-color: var(--lcl-coffee-bottom)" />
+                    <stop offset="78%" style="stop-color: var(--lcl-coffee-bottom)" />
+                    <stop offset="100%" style="stop-color: var(--lcl-coffee-top)" />
+                  </linearGradient>
+                  <linearGradient id="lcl-coffee-depth" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#000" stop-opacity="0" />
+                    <stop offset="100%" stop-color="#000" stop-opacity="0.35" />
+                  </linearGradient>
+                  <!-- Crema: golden hazelnut fading into the dark body -->
+                  <linearGradient id="lcl-crema-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" style="stop-color: var(--lcl-crema-light)" />
+                    <stop offset="55%" style="stop-color: var(--lcl-crema)" />
+                    <stop offset="100%" style="stop-color: var(--lcl-coffee-top)" />
+                  </linearGradient>
+                  <linearGradient id="lcl-glass-shine" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#fff" stop-opacity="0" />
+                    <stop offset="50%" stop-color="#fff" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#fff" stop-opacity="0" />
+                  </linearGradient>
                 </defs>
                 <path d="M 86 38 H 238 A 28 28 0 0 1 266 66 V 70 A 28 28 0 0 1 238 98 H 174 V 272 H 60 V 64 A 26 26 0 0 1 86 38 Z" fill="var(--lcl-machine)" />
                 <text x="114" y="68" fill="#faf1e6" font-size="13" font-weight="800" letter-spacing="2.4">LITHA</text>
                 <rect x="158" y="268" width="134" height="11" rx="5.5" fill="var(--lcl-chrome)" />
                 <g clip-path="url(#lcl-cup-clip)">
                   <g class="liquid-group" id="lcl-liquid-group">
-                    <rect x="168" y="171" width="94" height="100" fill="var(--lcl-coffee-bottom)" />
+                    <rect x="168" y="171" width="94" height="100" fill="url(#lcl-coffee-body)" />
+                    <rect x="168" y="171" width="94" height="100" fill="url(#lcl-coffee-depth)" />
                     <g id="lcl-crema-group" opacity="0">
-                      <rect id="lcl-crema" x="168" y="162" width="94" height="12" fill="var(--lcl-crema)" />
+                      <rect id="lcl-crema" x="168" y="162" width="94" height="12" fill="url(#lcl-crema-grad)" />
                     </g>
                     <g id="lcl-milk-group" opacity="0">
                       <rect id="lcl-milk" x="168" y="156" width="94" height="18" fill="var(--lcl-milk-foam)" />
@@ -103,6 +126,7 @@ export function createTemplateHtml() {
                   </g>
                 </g>
                 <path d="M 170 166 L 260 166 L 253 260 Q 252 268 243 268 L 187 268 Q 178 268 177 260 Z" fill="none" stroke="var(--lcl-glass-border)" stroke-width="2.6" />
+                <path d="M 180 176 L 186 176 L 184 252 L 180 252 Z" fill="url(#lcl-glass-shine)" />
               </svg>
             </div>
             <div class="drag-hint" aria-hidden="true">Glissez pour faire pivoter en 3D</div>
@@ -132,24 +156,24 @@ export function createTemplateHtml() {
                 <stop offset="100%" stop-color="#7c5c46" />
               </linearGradient>
               <linearGradient id="lcl-ai-choco" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#6e4832" />
-                <stop offset="55%" stop-color="#472c1c" />
-                <stop offset="100%" stop-color="#2c190f" />
+                <stop offset="0%" style="stop-color: var(--lcl-bot-1, #6e4832)" />
+                <stop offset="55%" style="stop-color: var(--lcl-bot-2, #472c1c)" />
+                <stop offset="100%" style="stop-color: var(--lcl-bot-3, #2c190f)" />
               </linearGradient>
               <radialGradient id="lcl-ai-flare" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="32%" stop-color="#f8cb7e" stop-opacity="0.9" />
-                <stop offset="70%" stop-color="#c97a3a" stop-opacity="0.35" />
-                <stop offset="100%" stop-color="#c97a3a" stop-opacity="0" />
+                <stop offset="32%" style="stop-color: var(--lcl-glow-1, #f8cb7e)" stop-opacity="0.9" />
+                <stop offset="70%" style="stop-color: var(--lcl-glow-2, #c97a3a)" stop-opacity="0.35" />
+                <stop offset="100%" style="stop-color: var(--lcl-glow-2, #c97a3a)" stop-opacity="0" />
               </radialGradient>
             </defs>
 
             <!-- Taller sculpted pearl-white torso & light-chocolate cybernetic waist -->
             <path d="M 76 118 Q 120 104 164 118 L 156 218 Q 120 228 84 218 Z" fill="url(#lcl-ai-pearl)" stroke="rgba(124,92,70,0.35)" stroke-width="1.2" />
-            <path d="M 86 210 H 154 L 160 264 H 80 Z" fill="url(#lcl-ai-choco)" stroke="rgba(227,150,73,0.35)" stroke-width="1.1" />
+            <path d="M 86 210 H 154 L 160 264 H 80 Z" fill="url(#lcl-ai-choco)" style="stroke: var(--lcl-glow-2, #e39649)" stroke-opacity="0.35" stroke-width="1.1" />
             <path d="M 96 218 H 144 L 140 256 H 100 Z" fill="url(#lcl-ai-pearl)" opacity="0.92" />
-            <line x1="120" y1="112" x2="120" y2="216" stroke="#d98943" stroke-width="2" opacity="0.82" />
-            <circle cx="120" cy="158" r="10" fill="url(#lcl-ai-choco)" stroke="#f8cb7e" stroke-width="1.6" />
+            <line x1="120" y1="112" x2="120" y2="216" style="stroke: var(--lcl-glow-2, #d98943)" stroke-width="2" opacity="0.82" />
+            <circle cx="120" cy="158" r="10" fill="url(#lcl-ai-choco)" style="stroke: var(--lcl-glow-1, #f8cb7e)" stroke-width="1.6" />
             <circle cx="120" cy="158" r="4" fill="#fff6e3" />
 
             <!-- Cybernetic neck -->
@@ -158,11 +182,11 @@ export function createTemplateHtml() {
             <line x1="126" y1="87" x2="126" y2="110" stroke="url(#lcl-ai-pearl)" stroke-width="2.6" />
 
             <!-- Humanoid AI Android Head -->
-            <rect x="85" y="38" width="8" height="22" rx="4" fill="url(#lcl-ai-choco)" stroke="#e39649" stroke-width="0.9" />
-            <rect x="147" y="38" width="8" height="22" rx="4" fill="url(#lcl-ai-choco)" stroke="#e39649" stroke-width="0.9" />
+            <rect x="85" y="38" width="8" height="22" rx="4" fill="url(#lcl-ai-choco)" style="stroke: var(--lcl-glow-2, #e39649)" stroke-width="0.9" />
+            <rect x="147" y="38" width="8" height="22" rx="4" fill="url(#lcl-ai-choco)" style="stroke: var(--lcl-glow-2, #e39649)" stroke-width="0.9" />
             <path d="M 92 34 Q 120 4 148 34 L 145 68 Q 139 90 120 94 Q 101 90 95 68 Z" fill="url(#lcl-ai-pearl)" stroke="rgba(124,92,70,0.4)" stroke-width="1.2" />
             <path d="M 95 28 Q 120 14 145 28" fill="none" stroke="url(#lcl-ai-choco)" stroke-width="2.4" opacity="0.7" />
-            <circle cx="120" cy="24" r="4.6" fill="url(#lcl-ai-choco)" stroke="#f8cb7e" stroke-width="1" />
+            <circle cx="120" cy="24" r="4.6" fill="url(#lcl-ai-choco)" style="stroke: var(--lcl-glow-1, #f8cb7e)" stroke-width="1" />
             <circle cx="120" cy="24" r="1.8" fill="#fff4dd" />
             <path d="M 120 50 L 118 63 L 122 63" fill="none" stroke="rgba(90,60,42,0.38)" stroke-width="1.3" stroke-linecap="round" />
             <path d="M 111 75 Q 120 79 129 75" fill="none" stroke="rgba(90,60,42,0.48)" stroke-width="1.6" stroke-linecap="round" />
@@ -194,21 +218,21 @@ export function createTemplateHtml() {
             <svg class="holo-rings-svg" viewBox="0 0 220 220" aria-hidden="true">
               <defs>
                 <radialGradient id="lcl-holo-core" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#3a2214" stop-opacity="0.88" />
-                  <stop offset="52%" stop-color="#6e4124" stop-opacity="0.62" />
-                  <stop offset="82%" stop-color="#d98943" stop-opacity="0.22" />
-                  <stop offset="100%" stop-color="#d98943" stop-opacity="0" />
+                  <stop offset="0%" style="stop-color: var(--lcl-bot-3, #3a2214)" stop-opacity="0.9" />
+                  <stop offset="52%" style="stop-color: var(--lcl-bot-1, #6e4124)" stop-opacity="0.7" />
+                  <stop offset="82%" style="stop-color: var(--lcl-glow-2, #d98943)" stop-opacity="0.22" />
+                  <stop offset="100%" style="stop-color: var(--lcl-glow-2, #d98943)" stop-opacity="0" />
                 </radialGradient>
               </defs>
               <circle cx="110" cy="110" r="102" fill="url(#lcl-holo-core)" />
-              <circle class="holo-ring holo-ring-1" cx="110" cy="110" r="95" fill="none" stroke="rgba(248,203,126,0.85)" stroke-width="1.8" stroke-dasharray="16 8 4 8" />
+              <circle class="holo-ring holo-ring-1" cx="110" cy="110" r="95" fill="none" style="stroke: var(--lcl-glow-1, #f8cb7e)" stroke-opacity="0.85" stroke-width="1.8" stroke-dasharray="16 8 4 8" />
               <ellipse class="holo-ring holo-ring-2" cx="110" cy="110" rx="86" ry="68" fill="none" stroke="rgba(255,244,224,0.72)" stroke-width="1.4" stroke-dasharray="24 10 4 10" />
-              <circle class="holo-ring holo-ring-3" cx="110" cy="110" r="68" fill="none" stroke="rgba(227,150,73,0.78)" stroke-width="1.2" stroke-dasharray="6 9" />
+              <circle class="holo-ring holo-ring-3" cx="110" cy="110" r="68" fill="none" style="stroke: var(--lcl-glow-2, #e39649)" stroke-opacity="0.78" stroke-width="1.2" stroke-dasharray="6 9" />
               <g class="holo-orbit-dots">
                 <circle cx="110" cy="15" r="3.6" fill="#fff8e6" />
-                <circle cx="205" cy="110" r="3" fill="#f8cb7e" />
+                <circle cx="205" cy="110" r="3" style="fill: var(--lcl-glow-1, #f8cb7e)" />
                 <circle cx="110" cy="205" r="3.2" fill="#fff8e6" />
-                <circle cx="15" cy="110" r="2.8" fill="#e39649" />
+                <circle cx="15" cy="110" r="2.8" style="fill: var(--lcl-glow-2, #e39649)" />
               </g>
             </svg>
             <div class="holo-content">

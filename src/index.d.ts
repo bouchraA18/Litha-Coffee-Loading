@@ -1,4 +1,4 @@
-export type CoffeeLoaderTheme = 'classic' | 'dark' | 'eco';
+export type CoffeeLoaderTheme = 'litha' | 'classic' | 'dark' | 'eco';
 export type CoffeeLoaderDrink = 'espresso' | 'lungo' | 'cappuccino';
 
 export type CoffeeLoaderVariant = 'modal' | 'fullscreen';
@@ -69,3 +69,20 @@ export declare class LithaCoffeeLoaderElement extends HTMLElement {
 
 export declare function registerCoffeeLoader(tagName?: string): void;
 export declare function createCoffeeLoader(options?: CoffeeLoaderOptions): CoffeeLoaderInstance;
+
+/** Low-level WebGL scene (machine + glass) used by the loader; handy for inline hero previews. */
+export declare class CoffeeScene3D {
+  constructor(canvas: HTMLCanvasElement, callbacks?: { onHotspots?: (points: unknown[]) => void });
+  readonly supported: boolean;
+  setState(state: {
+    progress?: number;
+    phase?: 'idle' | 'heating' | 'pouring' | 'ready' | 'error';
+    maxFillRatio?: number;
+    hasMilkFoam?: boolean;
+    drinkLabel?: string;
+    palette?: Record<string, unknown>;
+  }): void;
+  start(): void;
+  stop(): void;
+  dispose(): void;
+}

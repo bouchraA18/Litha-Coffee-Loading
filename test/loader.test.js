@@ -19,13 +19,14 @@ test('clampProgress bounds values between 0 and 100', () => {
 });
 
 test('DEFAULT_OPTIONS, THEMES, and DRINKS expose expected configurations', () => {
-  assert.equal(DEFAULT_OPTIONS.theme, 'classic');
+  assert.equal(DEFAULT_OPTIONS.theme, 'litha');
   assert.equal(DEFAULT_OPTIONS.drink, 'espresso');
   assert.equal(DEFAULT_OPTIONS.autoClose, false);
   assert.equal(DEFAULT_OPTIONS.showHotspots, false);
   assert.ok(Array.isArray(DEFAULT_OPTIONS.messages));
 
-  assert.ok(THEMES.classic && THEMES.dark && THEMES.eco);
+  assert.ok(THEMES.litha && THEMES.classic && THEMES.dark && THEMES.eco);
+  assert.equal(THEMES.litha.brand, '#006638');
   assert.ok(DRINKS.espresso && DRINKS.lungo && DRINKS.cappuccino);
   assert.ok(DRINKS.espresso.maxFillRatio < DRINKS.lungo.maxFillRatio);
   assert.ok(DRINKS.cappuccino.milkFoamHeight > 0);
